@@ -1,6 +1,8 @@
 import 'package:diplom/Theme/app_colors.dart';
+import 'package:diplom/widgets/example.dart';
 import 'package:diplom/widgets/info_product/info_product_widget.dart';
 import 'package:flutter/material.dart';
+
 
 void main() {
   runApp(const MyApp());
@@ -32,6 +34,7 @@ class MyApp extends StatelessWidget {
         colorScheme: .fromSeed(seedColor: Colors.blue),
       ),
       home: const InfoProductWidget(),
+      //home: Example(),
     );
   }
 }

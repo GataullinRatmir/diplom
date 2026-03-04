@@ -1,3 +1,4 @@
+import 'package:diplom/Theme/app_images.dart';
 import 'package:diplom/Theme/app_text_style.dart';
 import 'package:flutter/material.dart';
 
@@ -13,7 +14,8 @@ class InfoProductWidget extends StatelessWidget {
       body: ListView(
         physics: BouncingScrollPhysics(),
         children: [
-          _HeaderInfoProductWidget()
+          _HeaderInfoProductWidget(),
+          _MyContactWidget(),
         ],
       ),
     );
@@ -32,11 +34,10 @@ class _HeaderInfoProductWidget extends StatelessWidget {
         children: [
           SizedBox(height: 25,),
           Text(
-            'Здравствуйте, дорогие пользователи.\nВас приветствует автор мобильного приложения - "Yosef".\nСервис  предназначен помочь Вам подобрать оптимальный набор товаров при шоппинге.\nВы составляете список видов товаров, предоставляете каждому виду приоритет по шкале от 1 до 10 баллов, задаёте ограничения на количество товара каждого вида (минимальное и максимальное число единиц). После вычислений имеете оптимальный набор: сколько единиц товара каждого вида Вам следует приобрести, чтобы получить наивысшую общую оценку по заданной приоритетности.\nМобильное приложение получило своё название в честь Пророка Иосифа, сына Иакова, который спас Египет от последствий неурожая своей мудростью.',
+            'Здравствуйте, дорогие пользователи.\nСервис "Yosef"  предназначен помочь Вам подобрать оптимальный набор товаров при шоппинге.\nВы составляете список видов товаров, предоставляете каждому виду приоритет по шкале от 1 до 10 баллов, задаёте ограничения на количество товара каждого вида (минимальное и максимальное число единиц). После вычислений имеете оптимальный набор: сколько единиц товара каждого вида Вам следует приобрести, чтобы получить наивысшую общую оценку по заданной приоритетности.\nМобильное приложение получило своё название в честь Пророка Иосифа, сына Иакова, который спас Египет от последствий неурожая своей мудростью.',
             style: AppTextStyle.infoProductTextStyle,),
           SizedBox(height: 25,),
-          _MyContactWidget(),
-          SizedBox(height: 25,), 
+
         ],
       ),
     );
@@ -44,35 +45,75 @@ class _HeaderInfoProductWidget extends StatelessWidget {
 }
 
 class _MyContactWidget extends StatelessWidget {
-  const _MyContactWidget({super.key});
+
+  List<_MyContactRowData> contactRow = [
+    _MyContactRowData(
+      icon: Icons.phone,
+      text: '+7 (917) 414 77 52',),
+
+    _MyContactRowData(
+      icon: Icons.mail,
+      text: 'ratmirgataullin101@mail.com',),
+
+  ];
+
+  _MyContactWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 300,
       width: double.infinity,
-      color: Colors.blue,
       child: Column(
         children: [
           Align(
             alignment: Alignment.center,
-            child: Text(
+            child: 
+            Text(
               'Контактная информация',
-              style: null,)),
-          Row(
-            children: [
-              Text('Номер телефона: +7 (917) 414 77 52')
-            ],),
-          Row(
-            children: [
-              Flexible(
-                child: FittedBox(
-                  child: Text('xxxАдрес электронной почты: ratmirgataullin101@gmail.com')),
-              )
-            ],)
+              style: AppTextStyle.infoProductTextStyle,)),
+            SizedBox(height: 10,),
+            Text(
+              'При желании связаться с нашей командой оставляем номер телефона,адрес электронной почты и ссылку на наш телеграм.',
+              style: AppTextStyle.infoProductTextStyle),
+            SizedBox(height: 10,),
+            ...contactRow.map((data) => _MyContactRowWidget(data: data)),
+            Container(
+              child: Image(image: AppImages.qr),
+            )
         ],
       ),
-
     );
   } 
 }
+
+class _MyContactRowData {
+  final IconData icon;
+  final String text;
+
+  _MyContactRowData({required this.icon, required this.text});
+}
+
+class _MyContactRowWidget extends StatelessWidget {
+  final _MyContactRowData data;
+  const _MyContactRowWidget({super.key, required this.data});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Row(
+          children: [
+            Icon(data.icon),
+            SizedBox(width: 15,),
+            Expanded(
+              child: Text(
+                data.text,
+                style: AppTextStyle.infoProductTextStyle,),),
+          ],
+        ),
+        SizedBox(height: 10,)
+      ],
+    );
+  }
+}
+
