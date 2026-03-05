@@ -8,9 +8,9 @@ class InfoProductWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('О приложении'),
-      ),
+      // appBar: AppBar(
+      //   title: Text('О приложении'),
+      // ),
       body: ListView(
         physics: BouncingScrollPhysics(),
         children: [
