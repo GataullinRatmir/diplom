@@ -46,7 +46,7 @@ class _HeaderInfoProductWidget extends StatelessWidget {
 
 class _MyContactWidget extends StatelessWidget {
 
-  List<_MyContactRowData> contactRow = [
+  final List<_MyContactRowData> contactRow = [
     _MyContactRowData(
       icon: Icons.phone,
       text: '+7 (917) 414 77 52',),
@@ -79,7 +79,8 @@ class _MyContactWidget extends StatelessWidget {
             ...contactRow.map((data) => _MyContactRowWidget(data: data)),
             Container(
               child: Image(image: AppImages.qr),
-            )
+            ),
+            SizedBox(height: 50,),
         ],
       ),
     );
